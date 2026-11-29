@@ -1,0 +1,35 @@
+# Mihomo 分流规则与 DNS 配置
+
+这份配置用于 **3x-ui 的 Clash / Mihomo 订阅**，为订阅下发的节点配置补充规则集、分流规则和 DNS 策略。
+
+[mihomo-rules-dns.yaml](./mihomo-rules-dns.yaml) 包含 `rule-providers`、`rules` 和 `dns`。节点和 `PROXY` 策略组由 3x-ui 在生成订阅时提供。
+
+## 在 3x-ui 中使用
+
+1. 打开「面板设置 → 订阅」，在 Clash / Mihomo 区域启用全局路由。
+2. 将 [mihomo-rules-dns.yaml](./mihomo-rules-dns.yaml) 的完整内容粘贴到「全局路由规则」并保存。
+3. 重启 3x-ui 面板，在 Mihomo 客户端刷新 Clash 订阅。
+4. 在客户端的 `PROXY` 策略组中选择要使用的代理节点。
+
+## 分流规则
+
+Mihomo 按表中顺序匹配。命中规则后，使用对应的出站。
+
+| 顺序 | 匹配范围 | 出站 |
+| --- | --- | --- |
+| 1 | 私有域名 | `DIRECT` |
+| 2 | 私有 IP | `DIRECT`，匹配时跳过额外 DNS 解析 |
+| 3 | 国外域名 | `PROXY` |
+| 4 | 中国大陆域名 | `DIRECT` |
+| 5 | 中国大陆 IP | `DIRECT` |
+| 6 | 其余流量 | `PROXY` |
+
+规则集来自 [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)，使用 MRS 格式，每 24 小时检查更新。
+
+## DNS 策略
+
+- Mihomo 使用 Fake-IP 模式。局域网、本机以及配置列出的时间同步域名返回真实 IP。
+- 中国大陆域名匹配 `cn-domain` 规则集后使用阿里 DoH。直连目标和代理节点域名也配置了阿里 DoH。
+- 默认 DNS 上游是 Cloudflare 和 Google 的 DoH，通过 `PROXY` 策略组访问。实际出口取决于客户端在该组中选中的节点。
+
+整机 DNS 接管取决于客户端的 TUN 和 `dns-hijack` 设置，由运行 Mihomo 的设备管理。
