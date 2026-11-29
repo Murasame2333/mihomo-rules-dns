@@ -6,7 +6,9 @@
 
 ## 在 3x-ui 中使用
 
-### 通过 GitHub 远程加载
+以下两种方法任选一种即可。
+
+### 方法一：通过 GitHub 远程加载
 
 1. 打开「面板设置 → 订阅」，在 Clash / Mihomo 区域启用全局路由。
 2. 在「全局路由规则」中填入下面的 Raw 地址。
@@ -18,7 +20,7 @@
 3. 开启允许远程配置覆盖 DNS 的选项，让 `dns:` 随规则一起下发。
 4. 保存并重启 3x-ui 面板，然后在客户端刷新 Clash 订阅，确认下发的 YAML 包含 `rule-providers`、`rules` 和 `dns`。在 `PROXY` 组中选择要使用的节点。
 
-### 粘贴 YAML 内容
+### 方法二：粘贴 YAML 内容
 
 1. 打开「面板设置 → 订阅」，在 Clash / Mihomo 区域启用全局路由。
 2. 将 [mihomo-rules-dns.yaml](./mihomo-rules-dns.yaml) 的完整内容粘贴到「全局路由规则」并保存。
