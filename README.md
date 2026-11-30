@@ -2,7 +2,7 @@
 
 这份配置用于 **3x-ui 的 Clash / Mihomo 订阅**，为订阅下发的节点配置补充规则集、分流规则和 DNS 策略。
 
-[mihomo-rules-dns.yaml](./mihomo-rules-dns.yaml) 包含 `rule-providers`、`rules` 和 `dns`。3x-ui 生成的订阅必须同时包含 `Hysteria2` 和 `Vless-Reality-Vision` 两个同名节点。客户端需使用规则模式。
+[mihomo-rules-dns.yaml](./mihomo-rules-dns.yaml) 包含 `rule-providers`、`rules` 和 `dns`。3x-ui 生成的订阅必须同时包含 `Hysteria2` 和 `Vless-Reality-Vision` 两个同名节点。客户端需使用规则模式。`PROXY` 位于策略组列表首位，自动收录订阅节点，用于手动选择代理。
 
 ## 在 3x-ui 中使用
 
