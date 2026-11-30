@@ -1,4 +1,7 @@
 proxy-groups:
+  - name: PROXY
+    type: select
+    include-all-proxies: true
   - name: HY2
     type: select
     include-all-proxies: true
