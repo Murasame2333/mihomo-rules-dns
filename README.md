@@ -2,7 +2,7 @@
 
 这份配置用于 **3x-ui 的 Clash / Mihomo 订阅**，为订阅下发的节点配置补充规则集、分流规则和 DNS 策略。
 
-[mihomo-rules-dns.yaml](./mihomo-rules-dns.yaml) 包含 `rule-providers`、`rules` 和 `dns`。节点和 `PROXY` 策略组由 3x-ui 在生成订阅时提供。
+[mihomo-rules-dns.yaml](./mihomo-rules-dns.yaml) 包含 `rule-providers`、`rules` 和 `dns`。3x-ui 生成的订阅必须同时包含 `Hysteria2-443` 和 `VLESS-Reality-443` 两个同名节点。客户端需使用规则模式。
 
 ## 在 3x-ui 中使用
 
@@ -18,14 +18,14 @@
    ```
 
 3. 开启允许远程配置覆盖 DNS 的选项，让 `dns:` 随规则一起下发。
-4. 保存并重启 3x-ui 面板，然后在客户端刷新 Clash 订阅，确认下发的 YAML 包含 `rule-providers`、`rules` 和 `dns`。在 `PROXY` 组中选择要使用的节点。
+4. 保存并重启 3x-ui 面板，然后在客户端刷新 Clash 订阅，确认下发的 YAML 包含 `rule-providers`、`rules` 和 `dns`。
 
 ### 方法二：粘贴 YAML 内容
 
 1. 打开「面板设置 → 订阅」，在 Clash / Mihomo 区域启用全局路由。
 2. 将 [mihomo-rules-dns.yaml](./mihomo-rules-dns.yaml) 的完整内容粘贴到「全局路由规则」并保存。
 3. 重启 3x-ui 面板，在 Mihomo 客户端刷新 Clash 订阅。
-4. 在客户端的 `PROXY` 策略组中选择要使用的代理节点。
+4. 在客户端启用规则模式。
 
 ## 分流规则
 
@@ -35,10 +35,11 @@ Mihomo 按表中顺序匹配。命中规则后，使用对应的出站。
 | --- | --- | --- |
 | 1 | 私有域名 | `DIRECT` |
 | 2 | 私有 IP | `DIRECT`，匹配时跳过额外 DNS 解析 |
-| 3 | 国外域名 | `PROXY` |
-| 4 | 中国大陆域名 | `DIRECT` |
-| 5 | 中国大陆 IP | `DIRECT` |
-| 6 | 其余流量 | `PROXY` |
+| 3 | YouTube、X（Twitter）、TikTok、Instagram、Telegram、GitHub 域名，以及 Telegram IP | `Hysteria2-443` |
+| 4 | 其他已知国外域名 | `VLESS-Reality-443` |
+| 5 | 中国大陆域名 | `DIRECT` |
+| 6 | 中国大陆 IP | `DIRECT` |
+| 7 | 其余流量 | `VLESS-Reality-443` |
 
 规则集来自 [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)，使用 MRS 格式，每 24 小时检查更新。
 
