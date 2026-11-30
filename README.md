@@ -57,5 +57,3 @@ Mihomo 按表中顺序匹配。命中规则后，使用对应的出站。
 2. 用 [Shadowrocket 配置的 Raw 地址](https://raw.githubusercontent.com/Murasame2333/proxy-rules-dns/refs/heads/main/shadowrocket.conf) 导入配置并启用。在首页将「全局路由」设为「配置」，选择普通流量使用的代理节点。
 
 小火箭配置按上表设置分流，使用 [fly-rule 转换的 MetaCubeX 文本规则集](https://github.com/hoobnn/fly-rule)。规则集可能与 MRS 的更新时间不同。小火箭的 PROXY 和代理 DoH 都使用首页所选节点。命中直连域名规则的查询和节点域名使用阿里 DoH。仅由 IP 规则判定为直连的连接，前置查询仍可能使用默认代理 DoH。
-
-[LOWERTOP 的 lazy_group.conf](https://github.com/LOWERTOP/Shadowrocket/blob/main/lazy_group.conf) 中的两条 Host 映射让 *.apple.com 和 *.icloud.com 使用系统 DNS。这两条映射只指定解析服务器，连接仍按分流规则选择出站。
