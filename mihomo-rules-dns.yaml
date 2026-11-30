@@ -2,7 +2,166 @@ proxy-groups:
   - name: HY2
     type: select
     include-all-proxies: true
-    filter: '^Hysteria2-443$'
+    filter: '^Hysteria2
+
+rule-providers:
+  # 私有域名
+  private-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs
+    path: ./rules/private-domain.mrs
+
+  # 私有 IP
+  private-ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    interval: 86400
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.mrs
+    path: ./rules/private-ip.mrs
+
+  # 优先走 Hysteria2 的服务
+  youtube:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.mrs
+    path: ./rules/youtube.mrs
+
+  twitter:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/twitter.mrs
+    path: ./rules/twitter.mrs
+
+  tiktok:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tiktok.mrs
+    path: ./rules/tiktok.mrs
+
+  instagram:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/instagram.mrs
+    path: ./rules/instagram.mrs
+
+  telegram:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/telegram.mrs
+    path: ./rules/telegram.mrs
+
+  github:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.mrs
+    path: ./rules/github.mrs
+
+  telegram-ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    interval: 86400
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.mrs
+    path: ./rules/telegram-ip.mrs
+
+  # 国外域名
+  foreign-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs
+    path: ./rules/foreign-domain.mrs
+
+  # 中国大陆域名
+  cn-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs
+    path: ./rules/cn-domain.mrs
+
+  # 中国大陆 IP
+  cn-ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    interval: 86400
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs
+    path: ./rules/cn-ip.mrs
+
+rules:
+  - RULE-SET,private-domain,DIRECT
+  - RULE-SET,private-ip,DIRECT,no-resolve
+  - RULE-SET,youtube,HY2
+  - RULE-SET,twitter,HY2
+  - RULE-SET,tiktok,HY2
+  - RULE-SET,instagram,HY2
+  - RULE-SET,telegram,HY2
+  - RULE-SET,github,HY2
+  - RULE-SET,telegram-ip,HY2,no-resolve
+  - RULE-SET,foreign-domain,PROXY
+  - RULE-SET,cn-domain,DIRECT
+  - RULE-SET,cn-ip,DIRECT
+  - MATCH,PROXY
+
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  respect-rules: true
+  prefer-h3: false
+
+  # 引导解析也使用加密 DNS
+  default-nameserver:
+    - "https://223.5.5.5/dns-query"
+
+  # 默认 DNS 通过 PROXY 策略组访问
+  nameserver:
+    - "https://1.1.1.1/dns-query#PROXY"
+    - "https://8.8.8.8/dns-query#PROXY"
+
+  # 建立代理连接前，先通过国内 DoH 解析节点域名
+  proxy-server-nameserver:
+    - "https://223.5.5.5/dns-query"
+
+  # 直连目标使用国内 DoH
+  direct-nameserver:
+    - "https://223.5.5.5/dns-query"
+
+  # DNS 和直连规则共用同一份中国大陆域名列表
+  nameserver-policy:
+    "rule-set:cn-domain":
+      - "https://223.5.5.5/dns-query"
+
+  # 这些域名返回真实 IP
+  fake-ip-filter:
+    - "*.lan"
+    - "*.local"
+    - "localhost"
+    - "time.*.com"
+    - "ntp.*.com"
+    - "time.*.gov"
+
+
 
 rule-providers:
   # 私有域名
