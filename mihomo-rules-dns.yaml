@@ -1,3 +1,13 @@
+proxy-groups:
+  - name: HY2
+    type: select
+    include-all-proxies: true
+    filter: '^Hysteria2-443$'
+  - name: VLESS
+    type: select
+    include-all-proxies: true
+    filter: '^VLESS-Reality-443$'
+
 rule-providers:
   # 私有域名
   private-domain:
@@ -104,17 +114,17 @@ rule-providers:
 rules:
   - RULE-SET,private-domain,DIRECT
   - RULE-SET,private-ip,DIRECT,no-resolve
-  - RULE-SET,youtube,Hysteria2-443
-  - RULE-SET,twitter,Hysteria2-443
-  - RULE-SET,tiktok,Hysteria2-443
-  - RULE-SET,instagram,Hysteria2-443
-  - RULE-SET,telegram,Hysteria2-443
-  - RULE-SET,github,Hysteria2-443
-  - RULE-SET,telegram-ip,Hysteria2-443,no-resolve
-  - RULE-SET,foreign-domain,VLESS-Reality-443
+  - RULE-SET,youtube,HY2
+  - RULE-SET,twitter,HY2
+  - RULE-SET,tiktok,HY2
+  - RULE-SET,instagram,HY2
+  - RULE-SET,telegram,HY2
+  - RULE-SET,github,HY2
+  - RULE-SET,telegram-ip,HY2,no-resolve
+  - RULE-SET,foreign-domain,VLESS
   - RULE-SET,cn-domain,DIRECT
   - RULE-SET,cn-ip,DIRECT
-  - MATCH,VLESS-Reality-443
+  - MATCH,VLESS
 
 dns:
   enable: true
