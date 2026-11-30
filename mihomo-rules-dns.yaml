@@ -3,10 +3,6 @@ proxy-groups:
     type: select
     include-all-proxies: true
     filter: '^Hysteria2-443$'
-  - name: VLESS
-    type: select
-    include-all-proxies: true
-    filter: '^VLESS-Reality-443$'
 
 rule-providers:
   # 私有域名
@@ -121,7 +117,7 @@ rules:
   - RULE-SET,telegram,HY2
   - RULE-SET,github,HY2
   - RULE-SET,telegram-ip,HY2,no-resolve
-  - RULE-SET,foreign-domain,VLESS
+  - RULE-SET,foreign-domain,PROXY
   - RULE-SET,cn-domain,DIRECT
   - RULE-SET,cn-ip,DIRECT
   - MATCH,PROXY
