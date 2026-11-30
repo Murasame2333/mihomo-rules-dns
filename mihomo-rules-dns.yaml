@@ -124,7 +124,7 @@ rules:
   - RULE-SET,foreign-domain,VLESS
   - RULE-SET,cn-domain,DIRECT
   - RULE-SET,cn-ip,DIRECT
-  - MATCH,VLESS
+  - MATCH,PROXY
 
 dns:
   enable: true
