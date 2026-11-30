@@ -62,4 +62,4 @@ Mihomo 按表中顺序匹配。命中规则后，使用对应的出站。
 
 3. 在首页将「全局路由」设为「配置」，选择要使用的代理节点。
 
-小火箭使用 [fly-rule 转换的 MetaCubeX 文本规则集](https://github.com/hoobnn/fly-rule)。规则集可能与 MRS 的更新时间不同。YouTube、X（Twitter）、TikTok、Instagram、Telegram、GitHub 和 Netflix 统一走 `PROXY`。`PROXY` 和代理 DoH 都使用首页所选节点，切换订阅或节点后，代理流量会跟随当前选择。命中直连域名规则的查询和节点域名使用阿里 DoH。仅由 IP 规则判定为直连的连接，前置查询仍可能使用默认代理 DoH。
+小火箭使用 [fly-rule 转换的 MetaCubeX 文本规则集](https://github.com/hoobnn/fly-rule)。规则集可能与 MRS 的更新时间不同。分流规则依次匹配私有域名和 IP、国外域名、中国大陆域名和 IP，其余流量使用 `PROXY`。`PROXY` 和代理 DoH 都使用首页所选节点，切换订阅或节点后，代理流量会跟随当前选择。命中直连域名规则的查询和节点域名使用阿里 DoH。仅由 IP 规则判定为直连的连接，前置查询仍可能使用默认代理 DoH。
