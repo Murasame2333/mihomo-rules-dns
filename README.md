@@ -36,7 +36,7 @@ Mihomo 按表中顺序匹配。命中规则后，使用对应的出站。
 | 1 | 私有域名 | `DIRECT` |
 | 2 | 私有 IP | `DIRECT`，匹配时跳过额外 DNS 解析 |
 | 3 | YouTube、X（Twitter）、TikTok、Instagram、Telegram、GitHub 域名，以及 Telegram IP | `Hysteria2-443` |
-| 4 | 其他已知国外域名 | `VLESS-Reality-443` |
+| 4 | 其他已知国外域名 | `PROXY`，跟随客户端手动选择 |
 | 5 | 中国大陆域名 | `DIRECT` |
 | 6 | 中国大陆 IP | `DIRECT` |
 | 7 | 其余未匹配流量 | `PROXY`，跟随客户端手动选择 |
