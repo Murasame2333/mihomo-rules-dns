@@ -53,13 +53,13 @@ Mihomo 按表中顺序匹配。命中规则后，使用对应的出站。
 
 ## 在 Shadowrocket（小火箭）中使用
 
-1. 先导入节点订阅，确认 Hysteria2 节点的备注是 Hysteria2。HY2 组按这个名称匹配。
+1. 先导入要使用的节点订阅。
 2. 导入下面的 Raw 地址并启用配置。
 
    ```text
    https://raw.githubusercontent.com/Murasame2333/proxy-rules-dns/refs/heads/main/shadowrocket.conf
    ```
 
-3. 在首页将「全局路由」设为「配置」，选择普通流量使用的代理节点。
+3. 在首页将「全局路由」设为「配置」，选择要使用的代理节点。
 
-小火箭配置按上表设置分流，使用 [fly-rule 转换的 MetaCubeX 文本规则集](https://github.com/hoobnn/fly-rule)。规则集可能与 MRS 的更新时间不同。小火箭的 PROXY 和代理 DoH 都使用首页所选节点。命中直连域名规则的查询和节点域名使用阿里 DoH。仅由 IP 规则判定为直连的连接，前置查询仍可能使用默认代理 DoH。
+小火箭使用 [fly-rule 转换的 MetaCubeX 文本规则集](https://github.com/hoobnn/fly-rule)。规则集可能与 MRS 的更新时间不同。YouTube、X（Twitter）、TikTok、Instagram、Telegram、GitHub 和 Netflix 统一走 `PROXY`。`PROXY` 和代理 DoH 都使用首页所选节点，切换订阅或节点后，代理流量会跟随当前选择。命中直连域名规则的查询和节点域名使用阿里 DoH。仅由 IP 规则判定为直连的连接，前置查询仍可能使用默认代理 DoH。
