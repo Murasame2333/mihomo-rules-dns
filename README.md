@@ -50,3 +50,12 @@ Mihomo 按表中顺序匹配。命中规则后，使用对应的出站。
 - 默认 DNS 上游是 Cloudflare 和 Google 的 DoH，通过 `PROXY` 策略组访问。实际出口取决于客户端在该组中选中的节点。
 
 整机 DNS 接管取决于客户端的 TUN 和 `dns-hijack` 设置，由运行 Mihomo 的设备管理。
+
+## 在 Shadowrocket（小火箭）中使用
+
+1. 先导入节点订阅，确认 Hysteria2 节点的备注是 Hysteria2。HY2 组按这个名称匹配。
+2. 导入 [shadowrocket.conf](./shadowrocket.conf) 并启用。在首页将「全局路由」设为「配置」，选择普通流量使用的代理节点。
+
+小火箭配置按上表设置分流，使用 [fly-rule 转换的 MetaCubeX 文本规则集](https://github.com/hoobnn/fly-rule)。规则集可能与 MRS 的更新时间不同。小火箭的 PROXY 和代理 DoH 都使用首页所选节点。命中直连域名规则的查询和节点域名使用阿里 DoH。仅由 IP 规则判定为直连的连接，前置查询仍可能使用默认代理 DoH。
+
+[LOWERTOP 的 lazy_group.conf](https://github.com/LOWERTOP/Shadowrocket/blob/main/lazy_group.conf) 中的两条 Host 映射让 *.apple.com 和 *.icloud.com 使用系统 DNS。这两条映射只指定解析服务器，连接仍按分流规则选择出站。
