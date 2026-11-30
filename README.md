@@ -2,7 +2,7 @@
 
 这份配置用于 **3x-ui 的 Clash / Mihomo 订阅**，为订阅下发的节点配置补充规则集、分流规则和 DNS 策略。
 
-[mihomo-rules-dns.yaml](./mihomo-rules-dns.yaml) 包含 `rule-providers`、`rules` 和 `dns`。3x-ui 生成的订阅必须同时包含 `Hysteria2-443` 和 `VLESS-Reality-443` 两个同名节点。客户端需使用规则模式。
+[mihomo-rules-dns.yaml](./mihomo-rules-dns.yaml) 包含 `rule-providers`、`rules` 和 `dns`。3x-ui 生成的订阅必须同时包含 `Hysteria2` 和 `Vless-Reality-Vision` 两个同名节点。客户端需使用规则模式。
 
 ## 在 3x-ui 中使用
 
@@ -35,7 +35,7 @@ Mihomo 按表中顺序匹配。命中规则后，使用对应的出站。
 | --- | --- | --- |
 | 1 | 私有域名 | `DIRECT` |
 | 2 | 私有 IP | `DIRECT`，匹配时跳过额外 DNS 解析 |
-| 3 | YouTube、X（Twitter）、TikTok、Instagram、Telegram、GitHub 域名，以及 Telegram IP | `Hysteria2-443` |
+| 3 | YouTube、X（Twitter）、TikTok、Instagram、Telegram、GitHub 域名，以及 Telegram IP | `Hysteria2` |
 | 4 | 其他已知国外域名 | `PROXY`，跟随客户端手动选择 |
 | 5 | 中国大陆域名 | `DIRECT` |
 | 6 | 中国大陆 IP | `DIRECT` |
